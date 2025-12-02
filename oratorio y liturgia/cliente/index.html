@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oratorio y Liturgia - Sistema de Gestión</title>
+    <style>
+      :root {
+        --primary-color: #8b4513;
+        --secondary-color: #d2691e;
+        --accent-color: #cd853f;
+        --light-color: #f5f5dc;
+        --dark-color: #3e2723;
+        --text-color: #333;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--light-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 1rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        margin-left: 10px;
+      }
+
+      .logo-icon {
+        font-size: 2rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: var(--accent-color);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://source.unsplash.com/random/1200x600/?church") no-repeat
+            center center/cover;
+        color: var(--white);
+        padding: 4rem 0;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--secondary-color);
+        color: var(--white);
+        padding: 12px 25px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background-color 0.3s;
+      }
+
+      .btn:hover {
+        background-color: var(--accent-color);
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 3rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--dark-color);
+        position: relative;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 3px;
+        background-color: var(--secondary-color);
+        margin: 10px auto;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .feature-card {
+        background-color: var(--white);
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 1rem;
+        color: var(--dark-color);
+      }
+
+      /* Calendar Section */
+      .calendar-section {
+        background-color: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 3rem;
+      }
+
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+      }
+
+      .calendar-day {
+        text-align: center;
+        font-weight: bold;
+        padding: 10px 0;
+        background-color: var(--light-color);
+      }
+
+      .calendar-date {
+        height: 80px;
+        border: 1px solid #eee;
+        padding: 5px;
+        overflow-y: auto;
+      }
+
+      .calendar-date.today {
+        background-color: rgba(139, 69, 19, 0.1);
+      }
+
+      .calendar-date.has-event {
+        background-color: rgba(210, 105, 30, 0.2);
+        cursor: pointer;
+      }
+
+      .event-indicator {
+        background-color: var(--secondary-color);
+        color: white;
+        font-size: 0.7rem;
+        padding: 2px 5px;
+        border-radius: 3px;
+        margin-top: 3px;
+      }
+
+      /* Chatbot */
+      .chatbot-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+
+      .chatbot-button {
+        background-color: var(--primary-color);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .chatbot-window {
+        position: absolute;
+        bottom: 70px;
+        right: 0;
+        width: 350px;
+        height: 450px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        display: none;
+        flex-direction: column;
+      }
+
+      .chatbot-header {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 15px;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .chatbot-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+      }
+
+      .message {
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 10px;
+        max-width: 80%;
+      }
+
+      .bot-message {
+        background-color: #f1f1f1;
+        align-self: flex-start;
+      }
+
+      .user-message {
+        background-color: var(--secondary-color);
+        color: white;
+        align-self: flex-end;
+        margin-left: auto;
+      }
+
+      .chatbot-input {
+        display: flex;
+        padding: 10px;
+        border-top: 1px solid #eee;
+      }
+
+      .chatbot-input input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-right: 10px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark-color);
+        color: var(--white);
+        padding: 2rem 0;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .copyright {
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+        }
+
+        nav ul {
+          margin-top: 1rem;
+        }
+
+        .hero h2 {
+          font-size: 2rem;
+        }
+
+        .chatbot-window {
+          width: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <span class="logo-icon">⛪</span>
+          <h1>Oratorio y Liturgia</h1>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#eventos">Eventos</a></li>
+            <li><a href="#calendario">Calendario</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#" class="btn">Iniciar Sesión</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <h2>Sistema de Gestión de Eventos Litúrgicos</h2>
+        <p>
+          Organiza, gestiona y participa en las actividades y eventos de nuestra
+          comunidad de manera sencilla y eficiente.
+        </p>
+        <a href="#eventos" class="btn">Ver Eventos</a>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+      <!-- Features Section -->
+      <section id="features">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="features">
+          <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Calendario Litúrgico</h3>
+            <p>
+              Consulta todas las celebraciones, misas y eventos programados en
+              nuestro calendario interactivo.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Inscripción a Eventos</h3>
+            <p>
+              Regístrate fácilmente en retiros, talleres y otras actividades de
+              la comunidad.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⛪</div>
+            <h3>Gestión de Sacramentos</h3>
+            <p>
+              Solicita y organiza bautizos, comuniones, confirmaciones y otros
+              sacramentos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar Section -->
+      <section id="calendario">
+        <h2 class="section-title">Calendario de Eventos</h2>
+        <div class="calendar-section">
+          <div class="calendar-header">
+            <h3>Mayo 2023</h3>
+            <div>
+              <button class="btn">Mes Anterior</button>
+              <button class="btn">Mes Siguiente</button>
+            </div>
+          </div>
+          <div class="calendar-grid">
+            <div class="calendar-day">Dom</div>
+            <div class="calendar-day">Lun</div>
+            <div class="calendar-day">Mar</div>
+            <div class="calendar-day">Mié</div>
+            <div class="calendar-day">Jue</div>
+            <div class="calendar-day">Vie</div>
+            <div class="calendar-day">Sáb</div>
+
+            <!-- Calendar dates would be generated dynamically -->
+            <div class="calendar-date">28</div>
+            <div class="calendar-date">29</div>
+            <div class="calendar-date">30</div>
+            <div class="calendar-date">1</div>
+            <div class="calendar-date">2</div>
+            <div class="calendar-date">3</div>
+            <div class="calendar-date">4</div>
+
+            <div class="calendar-date">5</div>
+            <div class="calendar-date">6</div>
+            <div class="calendar-date">7</div>
+            <div class="calendar-date">8</div>
+            <div class="calendar-date">9</div>
+            <div class="calendar-date">10</div>
+            <div class="calendar-date">11</div>
+
+            <div class="calendar-date">12</div>
+            <div class="calendar-date">13</div>
+            <div class="calendar-date has-event">
+              14
+              <div class="event-indicator">Misa Dominical</div>
+            </div>
+            <div class="calendar-date">15</div>
+            <div class="calendar-date">16</div>
+            <div class="calendar-date">17</div>
+            <div class="calendar-date">18</div>
+
+            <div class="calendar-date">19</div>
+            <div class="calendar-date">20</div>
+            <div class="calendar-date has-event">
+              21
+              <div class="event-indicator">Bautizos</div>
+            </div>
+            <div class="calendar-date">22</div>
+            <div class="calendar-date">23</div>
+            <div class="calendar-date has-event">
+              24
+              <div class="event-indicator">Retiro Juvenil</div>
+            </div>
+            <div class="calendar-date">25</div>
+
+            <div class="calendar-date">26</div>
+            <div class="calendar-date">27</div>
+            <div class="calendar-date has-event today">
+              28
+              <div class="event-indicator">Misa Dominical</div>
+            </div>
+            <div class="calendar-date">29</div>
+            <div class="calendar-date">30</div>
+            <div class="calendar-date">31</div>
+            <div class="calendar-date">1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events Section -->
+      <section id="eventos">
+        <h2 class="section-title">Próximos Eventos</h2>
+        <div class="features">
+          <div class="feature-card">
+            <h3>Misa Dominical</h3>
+            <p><strong>Fecha:</strong> Domingo, 28 de Mayo</p>
+            <p><strong>Hora:</strong> 10:00 AM</p>
+            <p><strong>Lugar:</strong> Capilla Principal</p>
+            <button class="btn" style="margin-top: 15px">
+              Más Información
+            </button>
+          </div>
+          <div class="feature-card">
+            <h3>Retiro Juvenil</h3>
+            <p><strong>Fecha:</strong> 24-26 de Mayo</p>
+            <p><strong>Hora:</strong> Todo el día</p>
+            <p><strong>Lugar:</strong> Casa de Retiros</p>
+            <button class="btn" style="margin-top: 15px">Inscribirse</button>
+          </div>
+          <div class="feature-card">
+            <h3>Bautizos</h3>
+            <p><strong>Fecha:</strong> Sábado, 21 de Mayo</p>
+            <p><strong>Hora:</strong> 2:00 PM</p>
+            <p><strong>Lugar:</strong> Capilla Bautismal</p>
+            <button class="btn" style="margin-top: 15px">Solicitar</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+      <div class="chatbot-button" id="chatbotToggle">💬</div>
+      <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+          <h3>Asistente Virtual</h3>
+          <span id="closeChatbot">×</span>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+          <div class="message bot-message">
+            ¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?
+          </div>
+        </div>
+        <div class="chatbot-input">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Escribe tu mensaje..."
+          />
+          <button class="btn" id="sendMessage">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contacto">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Contacto</h3>
+            <p>Dirección: Calle Principal #123, Ciudad</p>
+            <p>Teléfono: (123) 456-7890</p>
+            <p>Email: info@oratorioliturgia.com</p>
+          </div>
+          <div class="footer-section">
+            <h3>Horarios de Misas</h3>
+            <p>Domingos: 8:00 AM, 10:00 AM, 12:00 PM</p>
+            <p>Días de semana: 7:00 AM, 6:00 PM</p>
+          </div>
+          <div class="footer-section">
+            <h3>Enlaces Rápidos</h3>
+            <p>
+              <a href="#inicio" style="color: var(--accent-color)">Inicio</a>
+            </p>
+            <p>
+              <a href="#eventos" style="color: var(--accent-color)">Eventos</a>
+            </p>
+            <p>
+              <a href="#calendario" style="color: var(--accent-color)"
+                >Calendario</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Oratorio y Liturgia. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Chatbot functionality
+      document
+        .getElementById("chatbotToggle")
+        .addEventListener("click", function () {
+          document.getElementById("chatbotWindow").style.display = "flex";
+        });
+
+      document
+        .getElementById("closeChatbot")
+        .addEventListener("click", function () {
+          document.getElementById("chatbotWindow").style.display = "none";
+        });
+
+      document
+        .getElementById("sendMessage")
+        .addEventListener("click", sendMessage);
+      document
+        .getElementById("userInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            sendMessage();
+          }
+        });
+
+      function sendMessage() {
+        const userInput = document.getElementById("userInput");
+        const message = userInput.value.trim();
+
+        if (message) {
+          // Add user message
+          addMessage(message, "user");
+          userInput.value = "";
+
+          // Simulate bot response
+          setTimeout(() => {
+            const botResponse = generateBotResponse(message);
+            addMessage(botResponse, "bot");
+          }, 1000);
+        }
+      }
+
+      function addMessage(text, sender) {
+        const messagesContainer = document.getElementById("chatbotMessages");
+        const messageElement = document.createElement("div");
+        messageElement.classList.add("message");
+        messageElement.classList.add(
+          sender === "user" ? "user-message" : "bot-message"
+        );
+        messageElement.textContent = text;
+        messagesContainer.appendChild(messageElement);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function generateBotResponse(userMessage) {
+        const lowerMessage = userMessage.toLowerCase();
+
+        if (lowerMessage.includes("misa") || lowerMessage.includes("horario")) {
+          return "Las misas se realizan los domingos a las 8:00 AM, 10:00 AM y 12:00 PM. Entre semana a las 7:00 AM y 6:00 PM.";
+        } else if (
+          lowerMessage.includes("bautizo") ||
+          lowerMessage.includes("bautismo")
+        ) {
+          return "Los bautizos se realizan los segundos sábados de cada mes. Puedes solicitar información en la oficina parroquial.";
+        } else if (
+          lowerMessage.includes("evento") ||
+          lowerMessage.includes("actividad")
+        ) {
+          return "Puedes consultar todos nuestros eventos en la sección de calendario de nuestra página web.";
+        } else if (
+          lowerMessage.includes("contacto") ||
+          lowerMessage.includes("dirección")
+        ) {
+          return "Estamos ubicados en Calle Principal #123, Ciudad. Teléfono: (123) 456-7890";
+        } else {
+          return "Lo siento, no entiendo tu pregunta. ¿Puedes reformularla o consultar sobre misas, bautizos o eventos?";
+        }
+      }
+
+      // Calendar navigation (simplified for demo)
+      document.querySelectorAll(".btn").forEach((button) => {
+        if (
+          button.textContent === "Mes Anterior" ||
+          button.textContent === "Mes Siguiente"
+        ) {
+          button.addEventListener("click", function () {
+            alert("Funcionalidad de navegación del calendario en desarrollo");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
